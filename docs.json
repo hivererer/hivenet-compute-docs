@@ -75,7 +75,8 @@
               "documentation/essentials/stop-terminate-instance",
               "documentation/essentials/how-to-vcpu",
               "documentation/essentials/how-to-vllm",
-              "documentation/essentials/general-settings"
+              "documentation/essentials/general-settings",
+              "documentation/essentials/windows-virtual-machines"
             ]
           },
           {

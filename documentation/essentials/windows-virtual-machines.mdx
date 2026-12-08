@@ -1,0 +1,49 @@
+---
+title: "Create a Windows 11 VM and connect with Remote Desktop"
+sidebarTitle: "Windows virtual machines"
+description: "Choose a Windows 11 Pro VM, save its password, and connect with Remote Desktop from Windows, macOS, or Linux."
+---
+
+Use a Windows 11 Pro virtual machine (VM) to run a Windows application from a Windows, macOS, or Linux computer. Your SSH key opens a private connection to the VM. Your Windows username and password sign you in to the desktop.
+
+## Before you start
+
+- **Check availability.** In the Compute console, choose your organization and start creating a VM. Windows 11 Pro appears in the operating system list where the location supports it. Choose a CPU or GPU preset with at least 64 GB of disk and 4 GB of memory. A smaller preset leaves the Windows option grayed out.
+- **Check the price and license.** Your organization needs enough credits. The compute rate is the same as for a Linux VM on the same preset. The image is Windows 11 Pro in US English. It starts unactivated, and you supply your own Windows license.
+- **Prepare your computer.** You need the private key that matches the SSH public key you select in Compute and a Remote Desktop client. Use Remote Desktop Connection on Windows, Windows App on macOS, or FreeRDP on Linux.
+
+## Create the VM and save your password
+
+1. Choose **Windows 11 Pro**. For **Administrator username**, enter a name of 1 to 20 characters that starts with a letter. Windows reserves some names, including `Administrator`.
+2. Select your SSH key and name the VM. Review the configuration and hourly price, then select **Create**.
+3. In **Save your Windows password**, save the username and generated password in your password manager, or select **Download credentials**. The downloaded file contains both values. Store it somewhere private.
+4. Select **I’ve saved my password**. The console displays the password once.
+5. Open the VM’s connection details. Wait until its status is **Running** and the **Remote Desktop (RDP)** section shows connection instructions. The first Windows VM on a host can take longer while the host downloads the image.
+
+## Connect with Remote Desktop
+
+On your computer, open a terminal. Copy the SSH tunnel command from **Remote Desktop (RDP)** and run it. Leave that terminal open while you use the desktop. The command forwards a port on your computer to Remote Desktop inside the VM.
+
+| Your computer | Open the desktop |
+| --- | --- |
+| Windows | In a second PowerShell window, run `mstsc /v:localhost:3390`. |
+| macOS | In **Windows App**, select **Add PC**, enter `localhost:3390` as the PC name, then open the saved PC. |
+| Linux | In a second terminal, run the FreeRDP command shown in the console. |
+
+Sign in with the administrator username and password you saved. If the tunnel closes, run the same SSH tunnel command before reconnecting.
+
+If you chose a GPU preset, install the NVIDIA driver inside Windows before using a GPU application. Use Remote Desktop for the graphical session. The VM’s browser console can stay black when Windows uses the GPU for display.
+
+## Stop the VM when you finish
+
+Save your work and select **Stop** in the Compute console to end compute charges. Closing Remote Desktop disconnects your session and leaves the VM running. Choosing **Shut down** inside Windows causes Compute to start the VM again, and compute charges continue. [Start and stop instances](/documentation/essentials/start-stop-instances)
+
+## Troubleshoot a connection
+
+**Remote Desktop can’t connect.** Check that the VM is running and the SSH tunnel is open. After a stop or restart, Windows can take up to 10 minutes to shut down cleanly. Wait for **Running** and the Remote Desktop instructions before reconnecting.
+
+**You want to open a second VM.** Each VM suggests the same local port. In the second VM’s tunnel command, change `-L 3390:localhost:3389` to `-L 3391:localhost:3389` and leave the rest of the command as shown. Connect the second Remote Desktop client to `localhost:3391`.
+
+**You lost the password or Windows couldn’t set it.** Check your password manager or downloaded credentials file first. If you use Windows Encrypting File System (EFS), contact Support before resetting the password. A reset can make encrypted files inaccessible. Otherwise, use the regular SSH command in the VM’s connection details to open an interactive session with your private key. Run `net user renderuser *`, replacing `renderuser` with the administrator username you chose. Enter the new password at both prompts, then use it to sign in to Remote Desktop. If you’ve also lost your private key, contact Hivenet Support with the instance ID.
+
+**The desktop feels slow.** If your client offers a color depth setting, try **High Color (15-bit or 16-bit)** and reconnect.
