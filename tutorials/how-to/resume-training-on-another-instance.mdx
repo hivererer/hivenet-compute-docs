@@ -1,0 +1,101 @@
+---
+title: "Resume training on another Compute instance"
+sidebarTitle: "Resume training"
+description: "Move a training checkpoint with SFTP or Hivenet Object Storage, verify the copy and run the next training step before terminating the original instance."
+---
+
+Suppose you've completed 4,000 training steps and want to switch GPUs. Before you terminate the original Compute instance, check that the new one can restore your training state and complete step 4,001.
+
+## Before you start
+
+This example assumes two Linux instances, a training script that supports resuming and access to the original dataset. Replace `checkpoint-4000.pt` with your checkpoint's filename. If your software splits a checkpoint across several files, follow its instructions to transfer the entire set.
+
+Both instances [use credits while they're running](/documentation/account-billing/billing-info). To reduce the overlap, finish copying your checkpoint off the original instance before you start the new one.
+
+## 1. Save the training state
+
+Save a checkpoint at the end of a training step. In PyTorch, include the model weights, optimizer state and number of completed steps. Depending on your training loop, you may also need the learning rate scheduler, random number generator state and position in the dataset.
+
+Wait for the save to finish. On the **original instance**, calculate the checksum in the checkpoint directory.
+
+```bash
+sha256sum checkpoint-4000.pt
+```
+
+Save the checksum outside the instance along with the last completed step, code revision, package versions and dataset version. You'll use these notes to check the restored run.
+
+<Note>
+  The [PyTorch checkpoint demo](https://www.hivenet.com/post/pytorch-save-model) uses a shorter run. If you're trying that example, transfer both `step-4.pt` and `reference-step-5.pt` to the demo directory. The script uses the second file to check step 5.
+</Note>
+
+## 2. Copy the checkpoint off the original instance
+
+Choose one method and use it again in step 3. Keep your last working checkpoint until the new one passes the test.
+
+<Tabs>
+  <Tab title="SFTP">
+    On **your computer**, [connect to the running instance with SFTP](/documentation/file-transfer/transfer-files-sftp). Use the full SSH configuration from the original instance's connection details.
+
+    At the SFTP prompt, use `cd` to select the remote checkpoint directory and `lcd` to select an empty directory on your computer. Download the checkpoint.
+
+    ```text
+    get checkpoint-4000.pt
+    ```
+
+    Wait for the download to finish, then enter `quit`. Keep the local copy for step 3.
+  </Tab>
+  <Tab title="Object Storage">
+    On the **original instance**, [configure the AWS CLI](/documentation/object-storage/aws-cli) with the `hivenet` profile. In the checkpoint directory, replace `YOUR_BUCKET` with your bucket name. Choose a new path for this run so you don't overwrite a previous checkpoint.
+
+    ```bash
+    aws s3 cp "./checkpoint-4000.pt" "s3://YOUR_BUCKET/run-17/step-4000/checkpoint-4000.pt" \
+      --profile hivenet --endpoint-url https://eu.s3.hivenet.com
+    ```
+
+    Wait for the upload to finish and record the full object path. You'll need it to download the same file.
+
+    Self-service Compute and Object Storage share your organization's credit balance. At zero credits, [your storage settings may prevent downloads](/documentation/object-storage/usage-and-billing). If credits are low, save a copy on your computer while you still have access.
+  </Tab>
+</Tabs>
+
+## 3. Restore the checkpoint on the new instance
+
+[Start and connect to the new instance](/documentation/essentials/create-instance). Set up the code and package versions you recorded. Retrieve the same dataset version. If you use DVC, [recover the dataset from the recorded Git commit](https://www.hivenet.com/post/dvc-s3).
+
+Choose an empty directory on the **new instance** for the checkpoint.
+
+<Tabs>
+  <Tab title="SFTP">
+    From **your computer**, open a new SFTP session using the new instance's connection details. Use `lcd` to select the folder containing your local copy and `cd` to select the empty directory on the new instance. Upload the checkpoint at the SFTP prompt.
+
+    ```text
+    put checkpoint-4000.pt
+    ```
+
+    When the upload finishes, enter `quit`.
+  </Tab>
+  <Tab title="Object Storage">
+    [Configure the AWS CLI](/documentation/object-storage/aws-cli) on the **new instance**. From the empty directory, download the file using the exact bucket name and path you recorded in step 2.
+
+    ```bash
+    aws s3 cp "s3://YOUR_BUCKET/run-17/step-4000/checkpoint-4000.pt" "./checkpoint-4000.pt" \
+      --profile hivenet --endpoint-url https://eu.s3.hivenet.com
+    ```
+  </Tab>
+</Tabs>
+
+## 4. Verify the copy and resume training
+
+On the **new instance**, open a terminal in the destination directory and calculate the checksum again.
+
+```bash
+sha256sum checkpoint-4000.pt
+```
+
+Compare the checksum with the one you saved in step 1. If they differ, check the source path and repeat the transfer before loading the file.
+
+A matching checksum confirms that the file arrived intact. To test the training state, load the checkpoint with your script's resume option. Write test output to a separate directory so the test can't overwrite the file you just verified.
+
+Check that the script restored the optimizer state. In this example, the first update after the restart should complete step 4,001. If the step counter resets or the optimizer starts fresh, keep the original instance. Check the file path and confirm that the script loaded the full training state.
+
+Once the test succeeds, keep a verified copy outside the new instance. You can now decide [whether to stop or terminate the original instance](/documentation/essentials/stop-terminate-instance).

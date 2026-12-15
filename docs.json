@@ -182,7 +182,8 @@
               "tutorials/how-to/open-jupyter-notebook",
               "tutorials/how-to/evo2-40b",
               "tutorials/how-to/install-docker",
-              "tutorials/how-to/expose-a-service-from-a-compute-vm-ssh-https-tcp-and-udp"
+              "tutorials/how-to/expose-a-service-from-a-compute-vm-ssh-https-tcp-and-udp",
+              "tutorials/how-to/resume-training-on-another-instance"
             ]
           },
           {
