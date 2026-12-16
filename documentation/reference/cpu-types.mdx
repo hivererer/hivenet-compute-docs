@@ -1,25 +1,25 @@
 ---
 title: "CPU-only types and sizes"
-description: "Reference for CPU-only Compute with Hivenet instances on AMD EPYC 7713 hosts, with fixed vCPU, RAM, disk, and bandwidth options for each size."
+description: "Compare vCPUs, RAM, and standard hourly prices for CPU-only instances in CPU France. Check disk space and bandwidth in the Compute console."
 sidebarTitle: "CPU types"
 ---
 
-Use CPU-only instances for web services, CI, preprocessing, or light workloads that don’t need a GPU. All sizes run on **AMD EPYC 7713** hosts.
+In **CPU France**, you can run a CPU-only container or virtual machine on AMD EPYC processors (x86_64). Each size includes 2 GB of RAM per vCPU.
 
-### Sizes and specs
+## Sizes and specs
 
-| Size    | vCPU | RAM   | Disk space | Price\* |
-| ------- | ---- | ----- | ---------- | ------- |
-| X-Small | 2    | 4 GB  | 50 GB      | €0.06/h |
-| Small   | 4    | 8 GB  | 100 GB     | €0.11/h |
-| Medium  | 8    | 16 GB | 200 GB     | €0.22/h |
-| Large   | 16   | 32 GB | 400 GB     | €0.45/h |
-| X-Large | 32   | 64 GB | 800 GB     | €0.90/h |
+| vCPUs | RAM | Standard price per hour |
+| --: | --: | --: |
+| 2 | 4 GB | €0.035 |
+| 4 | 8 GB | €0.07 |
+| 8 | 16 GB | €0.14 |
+| 16 | 32 GB | €0.28 |
+| 32 | 64 GB | €0.56 |
 
-\* Prices shown are from internal references and may change. See the dashboard for current rates.
+Compute bills your organization by the second in credits. Before you create an instance, check the [Compute console](https://console.hivecompute.ai/) for the disk space, bandwidth, availability, and price that apply to your selection.
 
-### Notes
+## Notes
 
-- Architecture: **x86_64** (AMD EPYC 7713).
-- Billing: **per-second using credits**.
-- You can [**start/stop instances**](/documentation/essentials/start-stop-instances) without extra fees
+- To compare these sizes in the console, select **vCPU only**, then **CPU France**. See [how to start a CPU-only instance](/documentation/essentials/how-to-vcpu#start-a-cpu-only-instance).
+- If you're creating a [Windows 11 Pro VM](/documentation/essentials/windows-virtual-machines), check that the preset includes at least 64 GB of disk space and 4 GB of RAM.
+- If you [stop and restart an instance](/documentation/essentials/start-stop-instances), the same size must be available when you restart it.

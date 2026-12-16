@@ -21,6 +21,14 @@ The endpoint reference covers instance creation and lifecycle, logs, usage metri
 
 ## Latest changes
 
+<Update label="December 15, 2026" description="Compute v1.41">
+  ## Preset results now reflect organization access
+
+  [`GET /presets`](/public-api/endpoints/list-presets) now lists presets for public locations and for private locations your organization can access. Previously, it could return a preset that caused `POST /instances` to fail with `403 Forbidden` because your organization lacked access to the location.
+
+  If you cache presets, refresh the list with the API key you use to create instances. A listed preset can still be sold out.
+</Update>
+
 <Update label="November 19, 2026" description="Compute v1.39">
   ## Create instances and register SSH keys
 

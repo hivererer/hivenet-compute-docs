@@ -37,12 +37,12 @@ This guide takes you from sign-in to a running Compute instance. You’ll confir
 
     See [Choosing between a virtual machine and a container](/documentation/essentials/choosing-between-a-virtual-machine-and-a-container) for a fuller comparison.
   </Step>
-  <Step title="Choose a location and setup">
-    1. Select an available location.
-    2. Choose **GPU** or **vCPU only**.
-    3. Select the resource profile and size that fit your workload.
+  <Step title="Choose your setup">
+    1. Select **GPU** or **vCPU only**.
+    2. Select an available location. For a CPU-only instance in France, choose **CPU France**. If you need your organization's VLAN, [choose the location for that network](/documentation/essentials/create-instance#configure-the-instance) instead.
+    3. Choose a size. Check the memory, disk space, bandwidth, and hourly and monthly prices shown in the console.
 
-    The console shows the hardware, memory, disk, bandwidth, and active price for each available option, including a monthly price for each instance type. Sizes are filtered against host capacity, and presets with no available location are hidden. Availability updates as instances are created, but capacity can change before your launch completes.
+    The console hides presets with no available location. Capacity can change before your instance starts.
   </Step>
   <Step title="Choose your software environment">
     For a container, select an available template or create a custom one. For a virtual machine, select the operating-system image you want to use. **AlmaLinux 10** is available for CPU and GPU VMs.

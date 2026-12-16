@@ -45,19 +45,24 @@ See [Choosing between a virtual machine and a container](/documentation/essentia
 ## Configure the instance
 
 <Steps>
-  <Step title="Choose a location">
-    Select an available location for the instance. Presets with no available location are hidden.
-
-    Consider where your users, services, and data are located. A nearby location can reduce network latency. Configurations marked as sold out cannot be selected until capacity becomes available. An offline location is also shown as sold out.
+  <Step title="Choose GPU or vCPU only">
+    Under **Choose your setup**, select **GPU** if your software needs GPU acceleration. Otherwise, select **vCPU only**. The console shows locations for the option you select.
   </Step>
-  <Step title="Choose your setup">
-    Select **GPU** or **vCPU only**, then choose the available resource profile and size.
+  <Step title="Select a location">
+    For a CPU-only instance in France, select **CPU France**. Compute chooses a site in France based on available capacity. You can't select the individual site.
+
+    If your organization has private locations, look for the **Private** label. If the instance needs your organization's virtual LAN (VLAN), select the location marked **VLAN** for that network. Instances in **CPU France** can't join a VLAN.
+
+    If several locations meet your requirements, a site close to your users and data can reduce network latency. A location marked as sold out may be offline or out of capacity.
+  </Step>
+  <Step title="Choose a size">
+    Compare the available [CPU-only sizes](/documentation/reference/cpu-types) or [GPU presets](/documentation/reference/gpu-types) for your location. The console hides presets with no available location. You can't select a sold-out size.
 
     The console shows the main specifications for each option, including:
 
     - GPU count and model, when applicable
     - vCPU allocation
-    - GPU memory and system memory
+    - System memory and, for GPU instances, GPU memory
     - Disk space
     - Network bandwidth
     - Active price, including the monthly price for the instance type
