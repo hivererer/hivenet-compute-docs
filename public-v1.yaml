@@ -34,9 +34,10 @@ info:
     ## Scope
 
     Requests are scoped to the account the key belongs to. You can only see and
-    act on your own instances and SSH keys. Regions and presets are the shared
-    public catalogue and look the same to everyone. The images you can launch
-    depend on the locations your account can use.
+    act on your own instances and SSH keys. All accounts use the same region
+    codes. Preset results include public locations and private locations your
+    organization can access. The images you can launch depend on the locations
+    your account can use.
 
     ## Errors
 
@@ -126,8 +127,8 @@ tags:
       terminated instance is gone permanently and cannot be recovered.
   - name: Catalogue
     description: |
-      The regions and hardware presets available to launch instances on. This
-      is shared public reference data, identical for every caller.
+      Use region codes to filter hardware presets. Organizations with access
+      to different private locations can see different presets in the same region.
   - name: Images
     description: |
       The images an instance boots. A `vm` image is an operating system for a
@@ -832,7 +833,9 @@ paths:
       summary: List hardware presets
       description: |
         Returns a cursor-paginated list of the hardware configurations
-        instances can run on, with their hourly price.
+        instances can run on, with their hourly price. Results include presets
+        for public locations and private locations your organization can access.
+        A listed preset can still be sold out.
 
         A preset fixes the GPU model and count, CPU, memory and storage. The
         same preset may be offered in several regions at different prices, so
