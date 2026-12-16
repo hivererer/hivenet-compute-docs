@@ -7,25 +7,25 @@ sidebarTitle: "Product updates"
 <Update label="December 15, 2026" description="v1.41">
   > ## Launch CPU-only instances in CPU France
 
-  When you [create a container or virtual machine](/documentation/essentials/create-instance#configure-the-instance), choose CPU or GPU first. The console then shows the locations you can use for that type of instance.
+  When you [create a container or virtual machine](/documentation/essentials/create-instance#configure-the-instance), select **GPU** or **vCPU only** before you choose a location. The console shows locations that support your selection.
 
   For a CPU-only workload, select **CPU France** and choose a [size from 2 to 32 vCPUs](/documentation/reference/cpu-types). Compute picks a site in France for you. If your instance needs access to your organization's VLAN, select the location marked **VLAN** instead.
 
   #### Availability and API fixes
 
-  - Starting several VMs at once could make a location appear sold out. Compute now counts each starting VM's disk space once and no longer counts Windows VMs twice when calculating capacity.
+  - Starting several VMs at once no longer makes a location appear sold out when it still has capacity. We also fixed an issue that counted Windows VMs twice when calculating availability.
   - The [Compute API](/public-api/api-changelog#december-15-2026) now excludes presets for private locations your organization can't access.
 </Update>
 
 <Update label="December 7, 2026" description="v1.40">
   > ## Run Windows 11 Pro on a Compute VM
 
-  At supported locations, you can choose **Windows 11 Pro** when you create a virtual machine. You'll need a preset with at least 4 GB of RAM and 64 GB of disk space. Windows starts unactivated, so you'll need your own license. See [Create a Windows VM and connect with Remote Desktop](/documentation/essentials/windows-virtual-machines).
+  At supported locations, you can choose **Windows 11 Pro** when you create a virtual machine. Choose a preset with at least 4 GB of RAM and 64 GB of disk space. Windows starts unactivated and requires your own license. See [Create a Windows VM and connect with Remote Desktop](/documentation/essentials/windows-virtual-machines).
 
   #### Instance status and restarts
 
   - A VM that repeatedly fails to start now shows **Error** instead of staying **Running**.
-  - Fixed an issue that could prevent a VM from restarting if you stopped it before it finished starting for the first time.
+  - If you stopped a VM during its first startup, a disk space error could prevent you from starting it again. We've fixed that issue.
 </Update>
 
 <Update label="November 19, 2026" description="v1.39">
