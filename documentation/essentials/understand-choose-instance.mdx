@@ -27,12 +27,12 @@ Virtual machines are intended for workloads that need full operating system cont
 
 ## What you choose when creating an instance
 
-Regardless of the instance type, you’ll configure the following:
+After you choose a container or VM, decide whether your software needs a GPU. Your choice determines which locations and sizes the console shows.
 
-- **GPU(s)**<br />Choose from the GPU presets currently available in your selected location. Compute currently uses NVIDIA RTX 5090 GPUs, with 32 GB of VRAM per GPU and multi-GPU configurations available when capacity allows.
-- **vCPUs and RAM**<br />Review the CPU and system-memory resources attached to each preset. These support the runtime, data loading, preprocessing, and CPU-side parts of your workload.
+- **GPU or vCPU only**<br />Choose **vCPU only** for workloads such as web servers, scripts, and automated builds. Choose **GPU** if your software uses GPU acceleration.
+- **Location**<br />Consider latency, capacity, and where your data needs to stay. With **CPU France**, Compute selects a site in France for you. If you need your organization's VLAN, [select the location marked **VLAN**](/documentation/essentials/create-instance#configure-the-instance) for that network.
+- **Size**<br />Compare the vCPUs and RAM included in each [CPU-only size](/documentation/reference/cpu-types) or [GPU preset](/documentation/reference/gpu-types). For GPU workloads, also check the GPU count and memory. Each NVIDIA RTX 5090 has 32 GB of VRAM. Multi-GPU configurations depend on capacity.
 - **Storage**<br />Instances include fast local SSD storage. For CPU and GPU VMs, [instance metrics](/public-api/endpoints/get-instance-metrics) report the purchased main disk size in the `total_bytes` field of the `ROOT_DISK` entry. The filesystem inside the VM can be smaller. Storage behavior also depends on the instance lifecycle. See the instance lifecycle documentation for details.
-- **Region**<br />Select where your instance runs. Region choice affects latency, capacity, and data residency.
 - **Billing type**<br />Instances use on-demand billing. Eligible usage is charged per second while the instance is running.
 
 <Info>
